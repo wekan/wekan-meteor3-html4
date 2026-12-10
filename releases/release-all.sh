@@ -153,6 +153,7 @@ echo ""
 
 # ── Step 2: Trigger the GitHub Actions release workflow ─────────────────────
 echo "--- Triggering GitHub Actions release workflow (release-all.yml) ---"
+bash "$REPO_DIR/releases/stop-builds.sh" --wait
 gh workflow run release-all.yml \
   -f old_version="$OLD" \
   -f new_version="$NEW"
