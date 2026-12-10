@@ -332,6 +332,14 @@ can cancel active build workflows in this repository.
 This release fixes the following bugs:
 
 <details>
+<summary><a href="https://github.com/wekan/wekan-meteor3-html4/commit/e246499565ad49b9bd1165cef42290c98dc524b4">Stop active builds before dispatching a release</a>. Thanks to xet7.</summary>
+
+Release All and Release All Missing wait for active builds to stop before
+dispatching the new run.
+
+</details>
+
+<details>
 <summary><a href="https://github.com/wekan/wekan/commit/9f47f00cf">Keep profiles and preferences through session upgrades</a>. Thanks to Alishara and xet7.</summary>
 
 Upgrading from v11.39 no longer replaces the browser's existing resume-token
