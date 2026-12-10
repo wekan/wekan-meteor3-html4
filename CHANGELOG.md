@@ -310,6 +310,14 @@ operation between HTML4 and HTML5.
 Copy Template to Many Cards now uses one bounded server operation in both views.
 Permanent card deletion now shares one guarded, Recovery-audited operation.
 
+<details>
+<summary><a href="https://github.com/wekan/wekan-meteor3-html4/commit/887254701d989c8a723013f6184d5e6c03ecc226">Replace duplicate release builds and stop active builds</a>. Thanks to xet7.</summary>
+
+Release runs replace older runs for the same release. The build menu
+can cancel active build workflows in this repository.
+
+</details>
+
 | Platform | Binary | From | Version | SHA256 |
 | --- | --- | --- | --- | --- |
 | amd64 | Node.js | [nodejs.org](https://nodejs.org/dist/v24.19.0/node-v24.19.0-linux-x64.tar.xz) | v24.19.0 | `14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647` |
