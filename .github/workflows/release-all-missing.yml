@@ -56,11 +56,10 @@ env:
   # Must match release-all.yml: the Node.js major the bundles carry.
   NODE_VERSION: '24'
 
-# Never at the same time as a full release run, which would be uploading to the
-# same assets.
+# A new recovery replaces the older recovery for the same version.
 concurrency:
   group: wekan-release-${{ inputs.version || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   plan:
@@ -81,10 +80,11 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
 
-          V='${{ inputs.version }}'
+          V="$INPUT_VERSION"
           V="${V#v}"
           if [ -z "$V" ]; then
             V="$(gh release view --repo "${GITHUB_REPOSITORY:-wekan/wekan}" --json tagName --jq .tagName)"

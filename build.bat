@@ -270,6 +270,8 @@ echo   21^) Release the wekan-ondra / wekan-gantt-gpl variants, part 1
 echo   22^) Release the wekan-ondra / wekan-gantt-gpl variants, part 2
 echo   23^) Report ^(or repair^) the Helm chart index for past releases
 echo   24^) Rebuild the Helm index.yaml from the chart packages
+echo   25^) Release All Missing: complete newest release
+echo   26^) Stop all builds in GitHub Actions
 set "choice="
 set /p "choice=Choose: "
 if "%choice%"=="1" call :rel_run "releases/release-all.sh" ""
@@ -296,6 +298,8 @@ if "%choice%"=="21" call :rel_run "releases/release-ondra-1.sh" ""
 if "%choice%"=="22" call :rel_run "releases/release-ondra-2.sh" ""
 if "%choice%"=="23" call :rel_run "releases/backfill-charts.sh" ""
 if "%choice%"=="24" call :rel_run "releases/reindex-charts.py" ""
+if "%choice%"=="25" call :rel_run "releases/release-all-missing.sh" ""
+if "%choice%"=="26" call :rel_run "releases/stop-builds.sh" ""
 if "%choice%"=="0" goto menu_releases
 goto rel_release
 
@@ -551,6 +555,8 @@ goto :eof
 :cli_list
 echo   release-all                        Release ALL platforms: push CHANGELOG, trigger release-all.yml
 echo   release                            Release ^(older local flow^), for one version   ^<WeKan version, e.g. 10.50^>
+echo   release-all-missing                Release All Missing: complete newest release
+echo   stop-builds                        Stop all builds in GitHub Actions
 echo   version                            Show the version numbers this checkout would release
 echo   changelog                          Show the CHANGELOG of the release being prepared
 echo   rebuild-docs                       Rebuild the API docs ^(wekan.yml + wekan.html^)
@@ -634,6 +640,8 @@ set "CMD="
 set "SHCMD="
 if /I "%K%"=="release-all" (set "CMD=bash releases/release-all.sh" ^& goto cli_go)
 if /I "%K%"=="release" (set "CMD=bash releases/release.sh" ^& goto cli_go)
+if /I "%K%"=="release-all-missing" (set "CMD=bash releases/release-all-missing.sh" ^& goto cli_go)
+if /I "%K%"=="stop-builds" (set "CMD=bash releases/stop-builds.sh" ^& goto cli_go)
 if /I "%K%"=="version" (set "CMD=bash releases/version.sh" ^& goto cli_go)
 if /I "%K%"=="changelog" (set "CMD=bash releases/changelog.sh" ^& goto cli_go)
 if /I "%K%"=="rebuild-docs" (set "CMD=bash releases/rebuild-docs.sh" ^& goto cli_go)

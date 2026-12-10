@@ -149,6 +149,10 @@ env:
   # public-repo read with it gets the 5000/hour authenticated limit.
   GITHUB_TOKEN: ${{ github.token }}
 
+concurrency:
+  group: wekan-meteor3-html4-full-release-${{ inputs.new_version || github.ref }}
+  cancel-in-progress: true
+
 jobs:
 
   # ─── 0. Bump versions + rebuild API docs, commit to main ────────────────────
